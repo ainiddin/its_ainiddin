@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser (page)
+    participant I as i18n.js
+    participant S as localStorage
+    participant H as InfinityFree (HTTPS)
+
+    V->>B: open /education.html
+    B->>I: init()
+    I->>I: read ?lang= from URL
+    alt no ?lang=
+        I->>S: getItem("lang")
+        S-->>I: "ru" or null
+    end
+    I->>H: GET assets/i18n/ru.json
+    H-->>I: 200 JSON (UTF-8)
+    I->>B: textContent of [data-i18n], title, meta, html lang="ru"
+    I->>B: add ?lang=ru to internal links
+    V->>B: click "ҚАЗ"
+    B->>I: setLanguage("kk")
+    I->>H: GET assets/i18n/kk.json
+    alt request fails
+        H-->>I: error
+        I->>B: keep current text, show nothing broken
+    else success
+        H-->>I: 200 JSON
+        I->>B: apply Kazakh text, html lang="kk"
+        I->>S: setItem("lang","kk")
+        I->>B: history.replaceState(?lang=kk)
+    end

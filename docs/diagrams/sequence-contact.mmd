@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant F as Contact form
+    participant C as contact.js
+    participant I as i18n.js
+    participant M as Visitor's email client
+
+    V->>F: fill name, email, message, press Send
+    F->>C: submit event (preventDefault)
+    C->>C: trim + validate fields
+    alt invalid input
+        C->>I: t("form.error.email") ...
+        I-->>C: message in current language
+        C->>F: show errors, aria-invalid=true, focus first invalid field
+    else valid
+        C->>M: location.href = mailto:...?subject=...&body=... (encodeURIComponent)
+        C->>F: show "your email app should open" status
+    end
+    Note over C,M: No data is sent to or stored on any server

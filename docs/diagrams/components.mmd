@@ -1,0 +1,51 @@
+classDiagram
+    direction LR
+    class HTMLPage {
+        +header nav
+        +main sections [data-i18n]
+        +footer
+        +data-page
+    }
+    class Translations {
+        <<JSON>>
+        kk.json
+        ru.json
+        en.json
+    }
+    class i18n_js {
+        <<ES module>>
+        +SUPPORTED = kk, ru, en
+        +init() Promise
+        +setLanguage(lang) Promise
+        +t(key) string
+        +currentLanguage() string
+        -detectLanguage() string
+        -load(lang) Promise~object~
+        -apply(dict)
+        -updateLinks(lang)
+    }
+    class main_js {
+        <<entry>>
+        +initMenu()
+        +initReveal()
+        +initSwitcher()
+    }
+    class contact_js {
+        <<ES module>>
+        +initContactForm(form)
+        -validate(fields) errors
+        -buildMailto(fields) string
+    }
+    class style_css {
+        <<stylesheet>>
+        tokens
+        bento grid
+        components
+    }
+    HTMLPage --> main_js : loads
+    HTMLPage --> style_css : links
+    main_js --> i18n_js : imports
+    main_js --> contact_js : imports (contact page)
+    contact_js --> i18n_js : t()
+    i18n_js --> Translations : fetch
+    i18n_js --> HTMLPage : writes textContent
