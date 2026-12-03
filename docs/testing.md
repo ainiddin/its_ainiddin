@@ -1,0 +1,104 @@
+# T6 — Testing, Security and Quality
+
+## 1. Test environment
+
+| Item | Local (iteration 1) | Deployed (iteration 2) |
+|---|---|---|
+| Date | 2026-12-03 | *(after upload)* |
+| Server | `python -m http.server` (Python 3.14) | InfinityFree, Apache, HTTPS |
+| Browser | Google Chrome (Playwright, headless) | Chrome desktop, phone browser of the tester |
+| Viewports | 1280×800, 768, 360, 320 px | same + real phone |
+| Commit | `f81c4ce` | *(final tag)* |
+
+Automated suites:
+- `npm test` → `tests/check.mjs`: **163 checks, 163 passed** (key parity, untranslated values, Kazakh letters,
+  metadata, one `<h1>`, skip link, unique ids, alt text, safe external links, internal links/assets, anchors,
+  no inline scripts/handlers (CSP), no phone numbers, no grades/scholarship, no placeholders, no `innerHTML`).
+  The checker itself was verified by a mutation test: deleting a Kazakh key, leaving an English value,
+  removing `rel` and breaking an image path produced exactly 4 failures.
+- `python tests/e2e.py` → **19 browser tests, 19 passed** (log: `evidence/e2e-local-2026-12-03.txt`).
+
+## 2. Test cases
+
+| ID | Area | Steps | Expected | Local | Deployed |
+|---|---|---|---|---|---|
+| T-01 | Navigation | Click each menu link from Home | Page opens, current link marked `aria-current` | Pass | |
+| T-02 | Language switching | On Education press ҚАЗ | Text, title, meta, `lang="kk"`, `?lang=kk` | Pass | |
+| T-03 | Language persistence | Choose RU, go to Projects, open Life without `?lang` | Both in Russian | Pass | |
+| T-04 | Three languages | Open 6 pages × 3 languages | All load with correct `lang` | Pass | |
+| T-05 | Encoding / Kazakh letters | Check `ә ғ қ ң ө ұ ү һ і` with Inter | Rendered with Inter, no boxes | Pass | |
+| T-06 | Links | Inspect WMS link | `target=_blank`, `rel=noopener noreferrer` | Pass | |
+| T-07 | Form validation | Submit empty name, bad email, short message (RU) | 3 Russian errors, focus on name, `aria-invalid` | Pass | |
+| T-08 | Form + i18n | Switch to ҚАЗ with errors visible | Errors re-translated | Pass | |
+| T-09 | Form success / privacy | Submit valid data | Status message, no HTTP request | Pass | |
+| T-10 | Error handling | Open `/no-such-page.html` | HTTP 404, translated 404 page with Home link | Pass (status) | |
+| T-11 | Accessibility (keyboard) | Press Tab once | Skip link focused with visible outline | Pass | |
+| T-12 | Robustness | Watch console on all desktop tests | No errors | Pass | |
+| T-13 | Responsive | 18 page/language combos at 360, 320, 768 px | No horizontal scroll | Pass | |
+| T-14 | Mobile menu | Tap ≡, then Escape | Opens, `aria-expanded=true`, closes | Pass | |
+| T-15 | No JavaScript | Disable JS | English content + visible menu; form submit disabled | Pass | |
+| T-16 | Browser compatibility | Open in Edge and Firefox | Same layout and behaviour | *(manual)* | |
+| T-17 | HTTPS | Open `http://` URL | Redirect to `https://`, valid certificate | n/a | |
+| T-18 | Security headers | `curl -I https://…` | CSP, nosniff, Referrer-Policy, X-Frame-Options | n/a | |
+| T-19 | Deployed assets | Run `tests/e2e.py https://…` | All tests pass on the host | n/a | |
+| T-20 | Lighthouse | Mobile audit of Home | Performance ≥ 90, Accessibility ≥ 95 | | |
+
+## 3. Requirements traceability
+
+| AC | Requirement(s) | Test(s) | Result (local) |
+|---|---|---|---|
+| AC-01 | FR-01, NFR-02 | T-01, screenshot `desktop-index-en.png` | Pass |
+| AC-02 | FR-02, NFR-09 | T-02, T-04 | Pass |
+| AC-03 | FR-03 | T-03 | Pass |
+| AC-04 | FR-04, FR-05 | `check.mjs` (keys), screenshot `desktop-education-kk.png` | Pass |
+| AC-05 | FR-06, NFR-05 | T-06, `check.mjs` (external links) | Pass |
+| AC-06 | FR-06, NFR-04 | Manual review of Projects page in 3 languages | Pass |
+| AC-07 | FR-12, NFR-01 | T-13, T-14 | Pass |
+| AC-08 | FR-09, FR-10 | T-07, T-08 | Pass |
+| AC-09 | FR-09, NFR-04 | T-09 (+ manual on a phone after deploy) | Pass |
+| AC-10 | NFR-03 | T-11, `check.mjs` (alt, skip link, one h1) | Pass |
+| AC-11 | FR-13 | T-10 | Pass |
+| AC-12 | FR-11, NFR-04 | `check.mjs` (phone, grades), footer link on every page | Pass |
+| — | NFR-05 | T-17, T-18, `check.mjs` (no inline script, no innerHTML) | Partly (deploy) |
+| — | NFR-06 | T-20 | After deploy |
+| — | NFR-07 | `npm test` | Pass |
+| — | NFR-08 | T-16 | After manual test |
+
+## 4. Defects found and corrected
+
+| # | Found by | Defect | Correction | Commit |
+|---|---|---|---|---|
+| D-01 | Screenshot review | Long headings broke mid-word in narrow cards (“EDUCATIO/N”, “МАМАНДАНДЫР/ЫЛҒАН”) | Smaller tile/h3 sizes; school cards made 2 columns wide | `f81c4ce` |
+| D-02 | Screenshot review (360 px) | Scarf doodle covered text on the lime card | Extra bottom padding for cards with a corner doodle on phones | `f81c4ce` |
+| D-03 | Screenshot review | Pink paddle doodle invisible on a pink card (Life) | Card colours swapped | `f81c4ce` |
+| D-04 | Content review | Privacy text said “no cookies”, but InfinityFree's anti-bot system sets its own cookie | Text changed to “no cookies of its own” + hosting cookie disclosed (3 languages) | `f81c4ce` |
+| D-05 | Design review | Without JS the form would submit data into the URL (GET) | Submit button disabled in HTML, enabled by JS | `f81c4ce` |
+| D-06 | Code review | On language change the email address in Contact was replaced by the hint text | `data-i18n` removed from the element before writing the address | `f81c4ce` |
+| D-07 | E2E test (test defect) | 404 test counted its own deliberate 404 + `/favicon.ico` request as console errors | Test filters requests made by the 404 test itself | `f81c4ce` |
+
+## 5. Manual user testing (with another person)
+
+*(Student fills in after the session.)*
+
+| Field | Value |
+|---|---|
+| Tester | first name or role only, e.g. “classmate” |
+| Device / browser | |
+| Date | |
+| Tasks given | 1) find where Ainiddin studies; 2) switch to Kazakh and open Projects; 3) send a message; 4) read the privacy statement on a phone |
+| Observations | |
+| Defects found | |
+| Corrections made | |
+
+## 6. Security and dependability review
+
+| Topic | Status |
+|---|---|
+| HTTPS | `.htaccess` 301 redirect + HSTS; InfinityFree free SSL certificate. Verify with T-17. |
+| Input validation | Client-side only (no server input exists). Length limits, email pattern, `maxlength` attributes; values URL-encoded into `mailto:`. |
+| XSS | All text written with `textContent`; translations are static files under my control; CSP `script-src 'self'` blocks inline/injected scripts. |
+| Secrets | None exist in the code. Hosting/GitHub passwords are not in the repository; `.env` is git-ignored. |
+| Authentication | Not used (D-04 in `design.md`); no private content on the server. |
+| Graceful failure | No JS → English content + menu; translation load error → English stays, console warning; unknown URL → 404 page. |
+| Backup | Source in Git (local + GitHub remote); release = `public/` folder, re-uploadable at any time. |
+| Third parties | None at runtime (font self-hosted). |
