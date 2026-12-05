@@ -2,6 +2,7 @@
 // 1) marks that JavaScript works (CSS collapses the mobile menu only then);
 // 2) if the page will be translated from English, hides it until the translation is applied,
 //    so the visitor never sees English flash. A 1.5 s safety timer always shows the page.
+// Classic script (no imports): the language order below mirrors detectLanguage() in i18n.js.
 (function () {
   var root = document.documentElement;
   root.classList.add('js');

@@ -1,12 +1,11 @@
 // Language engine: picks a language, loads its JSON and writes it into the page.
 // Text is always written with textContent, never innerHTML (NFR-05).
 
-export const SUPPORTED = ['kk', 'ru', 'en'];
+const SUPPORTED = ['kk', 'ru', 'en'];
 const FALLBACK = 'en';
 const STORAGE_KEY = 'lang';
 
 let dict = {};
-let current = FALLBACK;
 const cache = new Map();
 
 function readStored() {
@@ -19,12 +18,12 @@ function store(lang) {
 
 // Priority: ?lang= in the URL → saved choice → browser language → English.
 function detectLanguage() {
-  const fromUrl = new URLSearchParams(location.search).get('lang');
-  if (SUPPORTED.includes(fromUrl)) return fromUrl;
-  const stored = readStored();
-  if (SUPPORTED.includes(stored)) return stored;
-  const browser = (navigator.language || '').slice(0, 2).toLowerCase();
-  return SUPPORTED.includes(browser) ? browser : FALLBACK;
+  const candidates = [
+    new URLSearchParams(location.search).get('lang'),
+    readStored(),
+    (navigator.language || '').slice(0, 2).toLowerCase(),
+  ];
+  return candidates.find((lang) => SUPPORTED.includes(lang)) ?? FALLBACK;
 }
 
 async function load(lang) {
@@ -38,29 +37,34 @@ async function load(lang) {
   return data;
 }
 
-function apply(lang, data) {
+function translateText(data) {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const value = data[el.dataset.i18n];
     if (typeof value === 'string') el.textContent = value;
   });
+}
 
-  // data-i18n-attr="aria-label:nav.label;placeholder:form.name.placeholder"
+// data-i18n-attr="aria-label:nav.label;placeholder:form.name.placeholder"
+function translateAttributes(data) {
   document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
     el.dataset.i18nAttr.split(';').forEach((pair) => {
       const [attr, key] = pair.split(':').map((s) => s.trim());
       if (attr && typeof data[key] === 'string') el.setAttribute(attr, data[key]);
     });
   });
+}
 
+function translateMeta(data) {
   const page = document.body.dataset.page;
-  if (data[`meta.${page}.title`]) document.title = data[`meta.${page}.title`];
+  const title = data[`meta.${page}.title`];
+  const text = data[`meta.${page}.description`];
+  if (title) document.title = title;
   const description = document.querySelector('meta[name="description"]');
-  if (description && data[`meta.${page}.description`]) {
-    description.setAttribute('content', data[`meta.${page}.description`]);
-  }
+  if (description && text) description.setAttribute('content', text);
+}
 
+function markCurrentLanguage(lang) {
   document.documentElement.lang = lang;
-
   document.querySelectorAll('[data-lang]').forEach((link) => {
     link.setAttribute('aria-current', String(link.dataset.lang === lang));
   });
@@ -84,6 +88,11 @@ function updateUrl(lang) {
   history.replaceState(null, '', url);
 }
 
+// Ends the anti-flash state set by boot.js.
+function reveal() {
+  document.documentElement.classList.remove('i18n-loading');
+}
+
 export async function setLanguage(lang) {
   if (!SUPPORTED.includes(lang)) lang = FALLBACK;
   try {
@@ -91,15 +100,17 @@ export async function setLanguage(lang) {
   } catch (error) {
     // Graceful failure: keep whatever text is on the page (English fallback in the HTML).
     console.warn(error);
-    document.documentElement.classList.remove('i18n-loading');
+    reveal();
     return false;
   }
-  current = lang;
-  apply(lang, dict);
+  translateText(dict);
+  translateAttributes(dict);
+  translateMeta(dict);
+  markCurrentLanguage(lang);
   updateLinks(lang);
   updateUrl(lang);
   store(lang);
-  document.documentElement.classList.remove('i18n-loading');
+  reveal();
   document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang } }));
   return true;
 }
@@ -110,8 +121,4 @@ export function init() {
 
 export function t(key) {
   return typeof dict[key] === 'string' ? dict[key] : key;
-}
-
-export function currentLanguage() {
-  return current;
 }

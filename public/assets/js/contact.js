@@ -5,23 +5,27 @@ import { t } from './i18n.js';
 // Assembled at runtime so the plain address is not in the HTML for simple scrapers.
 const ADDRESS = ['esirkepainiddin200631', 'gmail.com'].join('@');
 
-const LIMITS = {
-  name: [2, 80],
-  message: [10, 2000],
-};
+// Order matters: the first invalid field gets focus.
+const FIELDS = ['name', 'email', 'message'];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const SUMMARY = 'form.error.summary';
 
-export function validate({ name, email, message }) {
+const outside = (value, min, max) => value.length < min || value.length > max;
+
+// Each rule returns the problem for a non-empty value, or null; the key becomes form.error.<field>.<problem>.
+const RULES = {
+  name: (value) => (outside(value, 2, 80) ? 'length' : null),
+  email: (value) => (!EMAIL_PATTERN.test(value) || value.length > 254 ? 'invalid' : null),
+  message: (value) => (outside(value, 10, 2000) ? 'length' : null),
+};
+
+export function validate(fields) {
   const errors = {};
-  if (!name) errors.name = 'form.error.name.required';
-  else if (name.length < LIMITS.name[0] || name.length > LIMITS.name[1]) errors.name = 'form.error.name.length';
-
-  if (!email) errors.email = 'form.error.email.required';
-  else if (!EMAIL_PATTERN.test(email) || email.length > 254) errors.email = 'form.error.email.invalid';
-
-  if (!message) errors.message = 'form.error.message.required';
-  else if (message.length < LIMITS.message[0] || message.length > LIMITS.message[1]) errors.message = 'form.error.message.length';
-
+  FIELDS.forEach((field) => {
+    const value = fields[field];
+    const problem = value ? RULES[field](value) : 'required';
+    if (problem) errors[field] = `form.error.${field}.${problem}`;
+  });
   return errors;
 }
 
@@ -40,14 +44,10 @@ export function initContactForm(form) {
   // Disabled in the HTML: without JavaScript the form would submit its data into the URL.
   form.querySelector('[type="submit"]').disabled = false;
 
-  const read = () => ({
-    name: form.elements.name.value.trim(),
-    email: form.elements.email.value.trim(),
-    message: form.elements.message.value.trim(),
-  });
+  const read = () => Object.fromEntries(FIELDS.map((field) => [field, form.elements[field].value.trim()]));
 
   const render = () => {
-    ['name', 'email', 'message'].forEach((field) => {
+    FIELDS.forEach((field) => {
       const input = form.elements[field];
       const output = document.getElementById(`${field}-error`);
       const key = errors[field];
@@ -55,7 +55,7 @@ export function initContactForm(form) {
       output.textContent = key ? t(key) : '';
     });
     status.textContent = statusKey ? t(statusKey) : '';
-    status.classList.toggle('is-error', statusKey === 'form.error.summary');
+    status.classList.toggle('is-error', statusKey === SUMMARY);
   };
 
   form.addEventListener('submit', (event) => {
@@ -65,7 +65,7 @@ export function initContactForm(form) {
     const invalid = Object.keys(errors);
 
     if (invalid.length) {
-      statusKey = 'form.error.summary';
+      statusKey = SUMMARY;
       render();
       form.elements[invalid[0]].focus();
       return;
@@ -91,11 +91,15 @@ export function initContactForm(form) {
   // Re-translate visible messages when the language changes.
   document.addEventListener('languagechange', render);
 
+  showEmailAddress();
+}
+
+// Replaces the "shown when JavaScript is on" hint with the real address.
+function showEmailAddress() {
   const emailLink = document.querySelector('[data-email]');
-  if (emailLink) {
-    const hint = emailLink.querySelector('small');
-    emailLink.href = `mailto:${ADDRESS}`;
-    hint.removeAttribute('data-i18n'); // the address must not be replaced by the hint on language change
-    hint.textContent = ADDRESS;
-  }
+  if (!emailLink) return;
+  const hint = emailLink.querySelector('small');
+  emailLink.href = `mailto:${ADDRESS}`;
+  hint.removeAttribute('data-i18n'); // the address must not be replaced by the hint on language change
+  hint.textContent = ADDRESS;
 }
