@@ -134,8 +134,8 @@ documents or ID numbers; source code or details of confidential hackathon projec
 
 | Checkpoint | Date | Feedback received | What changed |
 |---|---|---|---|
-| #01 Requirements | | *(student fills in)* | |
-| #02 Design | | *(student fills in)* | |
-| #03 Prototype | | *(student fills in)* | |
-| #04 Quality | | *(student fills in)* | |
-| #05 Launch | | *(student fills in)* | |
+| #01 Requirements | — | No supervision session was held for this checkpoint | Nothing changed from teacher feedback; self-review against the checkpoint list instead |
+| #02 Design | — | No supervision session was held for this checkpoint | Nothing changed from teacher feedback; self-review against the checkpoint list instead |
+| #03 Prototype | — | No supervision session was held for this checkpoint | Nothing changed from teacher feedback; self-review against the checkpoint list instead |
+| #04 Quality | — | No supervision session was held for this checkpoint | Nothing changed from teacher feedback; self-review against the checkpoint list instead |
+| #05 Launch | — | No supervision session was held for this checkpoint | Nothing changed from teacher feedback; self-review against the checkpoint list instead |

@@ -34,7 +34,7 @@ No other person's name, photo or work is published. Teammates of the WMS and hac
 | Detail | Class | Reason |
 |---|---|---|
 | Full name, university, faculty, programme, year | Public | Required by the assignment |
-| School names (specialised school for gifted students, Almaty region; School No. 125, Almaty) | Public | Required; no class or teacher names |
+| School names (Kargaly Specialised Gymnasium No. 2 for Gifted Children, Almaty region; School No. 125, Almaty) | Public | Required; no class or teacher names |
 | Subjects studied | Public | Required; **grades omitted** |
 | Hobbies (gym, table tennis, anime, dramas, films) | Public | My choice |
 | Math competitions, regional table-tennis win | Public | True; no certificates or exact ranks published |
