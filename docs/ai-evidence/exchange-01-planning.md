@@ -53,4 +53,8 @@ a human tester).
 
 ## Student evaluation
 
-*(to be filled in by the student: what was useful, what was wrong, what was changed)*
+Useful: the agent read all 55 slides and turned them into a checklist of deliverables, and it refused to
+invent biography facts — it asked me 12 concrete questions instead. Wrong or weak: my first prompt was vague
+(“open the file and start”); the agent had to ask for everything, which cost a round trip. Changed by me: I
+answered the questions and added my own design system. Verified: every fact on the site comes from my answers
+(Prompt 2); later I decided that personal academic/financial details are omitted (see `privacy-ethics.md`).

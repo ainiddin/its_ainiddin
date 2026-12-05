@@ -36,4 +36,8 @@ identified in `docs/privacy-ethics.md`.
 
 ## Student evaluation
 
-*(to be filled in by the student)*
+Useful: before publishing, the agent checked the public repository for private data and found that my own
+first prompt, quoted in the evidence, contained personal details that the site deliberately omits. It asked
+me instead of deciding itself; I chose redaction. Verified: search over every commit after the history
+rewrite found nothing; the full prompt is kept only in this private PDF. Trade-off: rewriting history changed
+commit hashes, acceptable because the repository was still empty on GitHub.

@@ -39,4 +39,8 @@ to save it again)
 
 ## Student evaluation
 
-*(to be filled in by the student)*
+Useful: real debugging — the agent did not change the site to make tests pass; it found that both failures
+were caused by the test setup (CSP vs. `eval`) and by the hosting's anti-bot page, fixed the tests and
+recorded the limitation (D-08, D-09). Wrong: the first upload hung because the password file still had the
+placeholder; the agent then added a login check and timeouts. Verified: 19/19 live, response headers,
+HTTP→HTTPS redirect, 403 for project files.

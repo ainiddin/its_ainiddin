@@ -22,5 +22,8 @@
 
 ## Student evaluation
 
-*(to be filled in by the student: verify texts in all three languages, check that every fact is true,
-note what you changed yourself)*
+Useful: requirements, privacy review, design and UML were written before code, and the agent checked its
+own screenshots and fixed visual defects D-01–D-03 without being asked. Wrong: it first wrote “no cookies” in
+the privacy text, which is not true on InfinityFree (D-04), and its e2e test had bugs (D-07). Verified:
+`npm test` 163/163 and `e2e` 19/19 locally; a mutation test showed the checker really catches errors.
+Lesson: generated tests also need review — two of the defects were in the tests, not the site.

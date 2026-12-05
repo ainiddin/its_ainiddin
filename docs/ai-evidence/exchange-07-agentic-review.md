@@ -41,4 +41,9 @@ Lighthouse report in `docs/evidence/lighthouse/`.
 
 ## Student evaluation
 
-*(to be filled in by the student)*
+Useful: findings came with evidence (live experiment for #1, contrast numbers for #3), and the new
+`check.mjs` rule prevents #2 from coming back. Wrong: the agent's first fix for #3 (remove opacity) would
+not have passed WCAG, and its `?v=` idea for #4 would not reach ES-module imports — both caught by
+re-measuring before committing, so I record #3 as a corrected suggestion. I rejected #8 (not tested with a
+real screen reader) and #9 (my chosen contact address). I delegated part of the decisions to the agent;
+I reviewed its reasons and agree with them. Verified: 170/170, 19/19 live, Lighthouse 98/100/100/91.

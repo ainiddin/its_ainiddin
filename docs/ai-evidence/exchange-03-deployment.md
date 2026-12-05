@@ -40,4 +40,7 @@ Accounts», «посмотри теперь», «не могу найти FTP de
 
 ## Student evaluation
 
-*(to be filled in by the student)*
+Useful: the agent split the work honestly (what only I can do vs. what it can do) and kept my hosting password
+out of the chat and git with a local credentials file. It found my mistake with the paid `ainiddin.com`
+domain from a screenshot. Wrong: its menu names (“Accounts”, “FTP Details”) did not match the current
+InfinityFree panel, so I had to send screenshots. Verified: DNS answer, panel screenshots.

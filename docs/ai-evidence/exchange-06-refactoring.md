@@ -36,4 +36,8 @@ Baseline first: `npm test` 163/163, `e2e` 19/19. Then, in commit `2980d43`:
 
 ## Student evaluation
 
-*(to be filled in by the student)*
+Useful: the refactoring was measured, not just described — same tests before and after, and a 432-case
+comparison of the old and new validation, including the order of errors. It also reported a behaviour issue
+(`?lang=` in `boot.js`) instead of silently changing behaviour. Weak: the gain is modest because the code
+was already small; `boot.js` still duplicates the language rule because it cannot import a module.
+Verified: 163/163, 19/19 locally and live.
