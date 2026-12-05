@@ -42,10 +42,10 @@ Automated suites:
 | T-14 | Mobile menu | Tap ≡, then Escape | Opens, `aria-expanded=true`, closes | Pass | |
 | T-15 | No JavaScript | Disable JS | English content + visible menu; form submit disabled | Pass | |
 | T-16 | Browser compatibility | Open in Edge and Firefox | Same layout and behaviour | *(manual)* | |
-| T-17 | HTTPS | Open `http://` URL | Redirect to `https://`, valid certificate | n/a | |
-| T-18 | Security headers | `curl -I https://…` | CSP, nosniff, Referrer-Policy, X-Frame-Options | n/a | |
-| T-19 | Deployed assets | Run `tests/e2e.py https://…` | All tests pass on the host | n/a | |
-| T-20 | Lighthouse | Mobile audit of Home | Performance ≥ 90, Accessibility ≥ 95 | | |
+| T-17 | HTTPS | Open `http://` URL | Redirect to `https://`, valid certificate | Pass (live, 2026-12-05) | |
+| T-18 | Security headers | Read response headers in Chrome (InfinityFree blocks `curl`) | CSP, nosniff, Referrer-Policy, X-Frame-Options | Pass (live, 2026-12-05) | + HSTS, Permissions-Policy |
+| T-19 | Deployed assets | Run `tests/e2e.py https://…` | All tests pass on the host | Pass, 19/19 | `evidence/e2e-live-2026-12-05.txt` |
+| T-20 | Lighthouse | Mobile audit of Home | Performance ≥ 90, Accessibility ≥ 95 | Pass: Perf 98, A11y 100, Best practices 100, SEO 91 | Lighthouse 12.6.0, `evidence/lighthouse/` |
 
 ## 3. Requirements traceability
 
@@ -82,6 +82,14 @@ Automated suites:
 | D-08 | E2E test on live site (test defect) | All tests stopped: the live CSP (no `'unsafe-eval'`) blocked Playwright's string-based `wait_for_function`; locally there were no headers, so it was not seen | Test browser contexts use `bypass_csp`; visitors still get the CSP (header verified) | see git log |
 | D-09 | E2E test on live site (test defect) | T-15 failed: without JS InfinityFree returns its anti-bot JS check instead of the page | Test first gets the hosting's `__test` cookie with JS on, then checks the page with JS off. Limitation: real no-JS visitors cannot pass the hosting's check | see git log |
 
+### Lighthouse notes (T-20)
+
+Remaining warnings are known and accepted: *Avoid redirects* (InfinityFree's anti-bot redirect `?i=1`, hosting
+limitation), *efficient cache policy* (deliberate since review finding 4: HTML/CSS/JS/JSON revalidate so a
+release is never mixed with stale JS), *HTTP/2* (hosting), *hreflang* (relative URLs; minor SEO), and
+*label-content-name-mismatch* on the logo (“AY.” vs. its full-name label; does not lower the score) —
+next improvement.
+
 ## 5. Manual user testing (with another person)
 
 *(Student fills in after the session.)*
@@ -105,6 +113,6 @@ Automated suites:
 | XSS | All text written with `textContent`; translations are static files under my control; CSP `script-src 'self'` blocks inline/injected scripts. |
 | Secrets | None exist in the code. Hosting/GitHub passwords are not in the repository; `.env` is git-ignored. |
 | Authentication | Not used (D-04 in `design.md`); no private content on the server. |
-| Graceful failure | No JS → English content + menu; translation load error → English stays, console warning; unknown URL → 404 page. |
+| Graceful failure | No JS → English content + menu; `main.js` fails to load → after 2 s cards and menu are shown (review finding 1); translation load error → English stays, console warning; unknown URL → 404 page. |
 | Backup | Source in Git (local + GitHub remote); release = `public/` folder, re-uploadable at any time. |
 | Third parties | None at runtime (font self-hosted). |
