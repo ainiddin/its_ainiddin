@@ -3,7 +3,7 @@
 Trilingual (Қазақша / Русский / English) personal website — KBTU, Software Engineering, **TSIS #01**.
 Static HTML + CSS + vanilla JavaScript, hosted for free on InfinityFree over HTTPS.
 
-- **Live:** https://_your-subdomain_.freedev.app *(filled in after deployment)*
+- **Live:** https://ainiddin.freedev.app
 - **Design system:** “Vibrant Bento & Soft Neo-Brutalism” (`docs/design.md` §5)
 
 ## Pages

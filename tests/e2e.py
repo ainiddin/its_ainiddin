@@ -36,9 +36,12 @@ def settle(page):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome")
+    # The live server sends a strict CSP (no 'unsafe-eval'); Playwright's wait_for_function
+    # evaluates strings, so the test browser alone bypasses CSP. Visitors still get it.
+    CSP = {"bypass_csp": True}
 
     # ---------- Desktop ----------
-    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, locale="en-US")
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, locale="en-US", **CSP)
     page = ctx.new_page()
     errors = []
     # T-10 requests a missing page on purpose; Python's plain error page then makes the browser ask for
@@ -163,7 +166,7 @@ with sync_playwright() as p:
     # ---------- Mobile ----------
     for width, label in [(360, "mobile"), (320, "mobile-320"), (768, "tablet")]:
         ctx = browser.new_context(viewport={"width": width, "height": 780}, is_mobile=width < 700,
-                                  has_touch=width < 700, device_scale_factor=2)
+                                  has_touch=width < 700, device_scale_factor=2, **CSP)
         page = ctx.new_page()
         ok = True
         bad = []
@@ -192,7 +195,14 @@ with sync_playwright() as p:
         ctx.close()
 
     # ---------- No JavaScript ----------
-    ctx = browser.new_context(viewport={"width": 360, "height": 780}, java_script_enabled=False)
+    # InfinityFree answers the first request with a JS check that sets a __test cookie;
+    # get that cookie in a JS-enabled browser and hand it to the no-JS one.
+    js_ctx = browser.new_context(**CSP)
+    js_ctx.new_page().goto(f"{BASE}/index.html")
+    cookies = js_ctx.cookies()
+    js_ctx.close()
+    ctx = browser.new_context(viewport={"width": 360, "height": 780}, java_script_enabled=False, **CSP)
+    ctx.add_cookies(cookies)
     page = ctx.new_page()
     page.goto(f"{BASE}/index.html")
     record("T-15", "without JavaScript the page shows English content and a visible menu",

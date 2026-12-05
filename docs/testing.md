@@ -4,7 +4,7 @@
 
 | Item | Local (iteration 1) | Deployed (iteration 2) |
 |---|---|---|
-| Date | 2026-12-03 | *(after upload)* |
+| Date | 2026-12-03 | 2026-12-05 (https://ainiddin.freedev.app) |
 | Server | `python -m http.server` (Python 3.14) | InfinityFree, Apache, HTTPS |
 | Browser | Google Chrome (Playwright, headless) | Chrome desktop, phone browser of the tester |
 | Viewports | 1280×800, 768, 360, 320 px | same + real phone |
@@ -17,6 +17,10 @@ Automated suites:
   The checker itself was verified by a mutation test: deleting a Kazakh key, leaving an English value,
   removing `rel` and breaking an image path produced exactly 4 failures.
 - `python tests/e2e.py` → **19 browser tests, 19 passed** (log: `evidence/e2e-local-2026-12-03.txt`).
+- `python tests/e2e.py https://ainiddin.freedev.app` → **19 browser tests, 19 passed** on the deployed site
+  (log: `evidence/e2e-live-2026-12-05.txt`). Also checked on the live site: `http://` redirects to `https://`;
+  CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy headers are sent;
+  project files such as `README.md` return 403.
 
 ## 2. Test cases
 
@@ -75,6 +79,8 @@ Automated suites:
 | D-05 | Design review | Without JS the form would submit data into the URL (GET) | Submit button disabled in HTML, enabled by JS | `f81c4ce` |
 | D-06 | Code review | On language change the email address in Contact was replaced by the hint text | `data-i18n` removed from the element before writing the address | `f81c4ce` |
 | D-07 | E2E test (test defect) | 404 test counted its own deliberate 404 + `/favicon.ico` request as console errors | Test filters requests made by the 404 test itself | `f81c4ce` |
+| D-08 | E2E test on live site (test defect) | All tests stopped: the live CSP (no `'unsafe-eval'`) blocked Playwright's string-based `wait_for_function`; locally there were no headers, so it was not seen | Test browser contexts use `bypass_csp`; visitors still get the CSP (header verified) | see git log |
+| D-09 | E2E test on live site (test defect) | T-15 failed: without JS InfinityFree returns its anti-bot JS check instead of the page | Test first gets the hosting's `__test` cookie with JS on, then checks the page with JS off. Limitation: real no-JS visitors cannot pass the hosting's check | see git log |
 
 ## 5. Manual user testing (with another person)
 
