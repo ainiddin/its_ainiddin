@@ -31,15 +31,17 @@ ErrorDocument 404 /404.html
   Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
-# Cache static assets for a week, pages and translations for a short time
+# HTML, CSS, JS and translations change together on every release and have no version in their
+# URLs (ES module imports cannot carry one), so the browser revalidates them (cheap 304 if unchanged).
+# Fonts and illustrations rarely change and are cached long.
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 0 seconds"
+  ExpiresByType text/javascript "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
   ExpiresByType image/svg+xml "access plus 7 days"
   ExpiresByType font/woff2 "access plus 30 days"
-  ExpiresByType application/json "access plus 1 hour"
-  ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 
 # Never serve hidden or project files if they are uploaded by mistake

@@ -124,9 +124,11 @@ public/                    ← uploaded to InfinityFree htdocs/
 > ### 4. Графика и иллюстрации
 > - Наивный диджитал-арт / doodle-style `<svg>` в цветах палитры (`#FF2E7E`, `#1A7F37`), с краю карточек с обрезкой (`overflow-hidden`).
 
-**Accessibility adjustments to the palette** (measured contrast): white on Blue = 4.2:1, so text on blue
-cards is large/bold (≥ 19 px, 600) which needs only 3:1; on Pink and Lime cards the text is Navy
-(5.2:1 and 13:1); white on Navy = 18:1.
+**Accessibility adjustments to the palette** (measured contrast): white on the specified Blue `#2575FC`
+is only 4.18:1, and the small uppercase labels on blue cards (with 85% opacity) were 3.44:1 — found in the
+agentic review (Exchange 07, finding 3). The site therefore uses Blue darkened by 6% — `#236EED`, white
+4.64:1 — so all text sizes pass WCAG AA. On Pink and Lime cards the text is Navy (5.2:1 and 13:1);
+white on Navy = 18:1.
 
 ## 6. Reuse and licences
 

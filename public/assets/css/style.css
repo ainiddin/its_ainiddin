@@ -32,7 +32,7 @@
 /* ---------- Tokens ---------- */
 :root {
   --navy: #051329;
-  --blue: #2575fc;
+  --blue: #236eed;           /* design #2575FC darkened 6%: white text 4.64:1 (AA for all sizes) */
   --lime: #d4e815;
   --pink: #ff2e7e;
   --green: #1a7f37;
@@ -252,7 +252,8 @@ main { padding-bottom: var(--gap); }
 .card--pink  { background: var(--pink);  color: var(--navy); }
 .card--white { background: var(--white); color: var(--navy); }
 
-/* White on blue is 4.2:1 → keep body text "large" (≥ 19px semibold) for WCAG AA */
+/* Larger body text on blue cards for readability (contrast already passes AA, see --blue) */
+.card--blue .eyebrow { opacity: 1; } /* 85% white on blue would drop to 3.8:1 */
 .card--blue p, .card--blue li { font-size: 1.2rem; font-weight: 600; line-height: 1.45; }
 
 .card--bottom { justify-content: flex-end; }
@@ -445,7 +446,7 @@ main { padding-bottom: var(--gap); }
 @media (max-width: 880px) {
   .bar { flex-wrap: wrap; padding: 8px 8px 8px 20px; border-radius: 30px; }
   .lang-switch { margin-left: auto; }
-  .nav-toggle { display: block; }
+  .js .nav-toggle { display: block; }
   .site-nav { order: 3; width: 100%; margin: 0; }
   .site-nav ul { flex-direction: column; padding: 4px 0 6px; }
   .site-nav a { padding: 12px 14px; font-size: 1rem; }

@@ -85,6 +85,12 @@ for (const file of htmlFiles) {
   const imgs = html.match(/<img\b[^>]*>/g) || [];
   check(`${tag} every <img> has an alt attribute`, imgs.every((i) => /\salt="/.test(i)));
 
+  // aria-labels are read aloud, so they must be translated too
+  const untranslated = (html.match(/<[a-z]+\b[^>]*\saria-label="[^"]*"[^>]*>/g) || [])
+    .filter((t) => !/data-i18n-attr="[^"]*aria-label:/.test(t))
+    .map((t) => attr(t, 'aria-label'));
+  check(`${tag} every aria-label is translated (data-i18n-attr)`, !untranslated.length, untranslated.join(', '));
+
   // external links are safe
   const ext = (html.match(/<a\b[^>]*href="https?:\/\/[^"]*"[^>]*>/g) || []);
   check(`${tag} external links use https, target=_blank and rel=noopener noreferrer`,

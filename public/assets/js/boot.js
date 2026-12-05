@@ -6,12 +6,24 @@
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
+  // If main.js never runs (network error, browser without modules), drop the JS-only styles
+  // so the cards and the menu stay visible. main.js marks itself with 'js-ready'.
+  setTimeout(function () {
+    if (!root.classList.contains('js-ready')) root.classList.remove('js');
+  }, 2000);
 
-  var lang = null;
-  try {
-    lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang');
-  } catch (e) { /* storage blocked: fall back to the browser language */ }
-  if (!lang) lang = (navigator.language || '').slice(0, 2).toLowerCase();
+  var supported = ['kk', 'ru', 'en'];
+  var stored = null;
+  try { stored = localStorage.getItem('lang'); } catch (e) { /* storage blocked */ }
+  var candidates = [
+    new URLSearchParams(location.search).get('lang'),
+    stored,
+    (navigator.language || '').slice(0, 2).toLowerCase()
+  ];
+  var lang = 'en';
+  for (var i = 0; i < candidates.length; i++) {
+    if (supported.indexOf(candidates[i]) !== -1) { lang = candidates[i]; break; }
+  }
 
   if (lang === 'kk' || lang === 'ru') {
     root.classList.add('i18n-loading');

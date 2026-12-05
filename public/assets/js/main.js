@@ -51,6 +51,8 @@ function initReveal() {
   });
 }
 
+// 'js' again in case boot.js already gave up waiting for this module.
+document.documentElement.classList.add('js', 'js-ready');
 initSwitcher();
 initMenu();
 initReveal();
