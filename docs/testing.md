@@ -101,17 +101,17 @@ next improvement.
 
 ## 5. Manual user testing (with another person)
 
-*(Student fills in after the session.)*
+Done on the deployed site (v1.1, with photos), 2026-12-06.
 
 | Field | Value |
 |---|---|
-| Tester | first name or role only, e.g. “classmate” |
-| Device / browser | |
-| Date | |
+| Tester | Another person (not named, privacy) |
+| Device / browser | Phone browser (model not recorded) |
+| Date | 2026-12-06 |
 | Tasks given | 1) find where Ainiddin studies; 2) switch to Kazakh and open Projects; 3) send a message; 4) read the privacy statement on a phone |
-| Observations | |
-| Defects found | |
-| Corrections made | |
+| Observations | All four tasks were completed without help |
+| Defects found | None reported |
+| Corrections made | None needed. Separately, I reviewed all Kazakh and Russian texts myself on the live site (2026-12-06): no changes needed |
 
 ## 6. Security and dependability review
 
