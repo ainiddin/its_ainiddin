@@ -24,10 +24,26 @@ Every visible string lives in `public/assets/i18n/en.json`, `ru.json` and `kk.js
 | Favicon (`assets/img/favicon.svg`) | Drawn as SVG code for this project | Me | Own work |
 | Font *Inter* | Google Fonts | Rasmus Andersson | SIL Open Font License 1.1 |
 | KeyFive WMS description | https://github.com/ainiddin/WMS README | Me and my course team | Public repository; only facts from the README |
-| Photographs | none used | — | — |
+| Portrait (`photos/portrait.webp`, Home) | My own photo | Me | Own photo |
+| At KBTU (`photos/kbtu.webp`, Education) | My own selfie | Me | Own photo; rotated, no other people |
+| Kargaly gymnasium (`photos/kargaly.webp`, Education) | My photo from school | Me | Only me in the frame |
+| School No. 125 (`photos/school125.webp`, Education) | My photo at the school's photo frame | Me | Only me; the school's sign is part of the place, not a claim |
+| Gym (`photos/gym.webp`, Life) | My photo with a friend | Me | **The friend agreed** to publication (confirmed by me, 2026-12-06); the friend is not named |
+| Table tennis (`photos/table-tennis.webp`, Life) | Frame from my own video | Me | Only me; cropped |
+| Packaging bags (`photos/packaging.webp`, Life) | My photo of the bags for my orders | Me | **Brand logo printed on the bags is blurred** — a third-party trademark must not suggest a link with my business |
+| Coding with friends (`photos/it-start.webp`, Projects) | My photo with two friends | Me | **Both friends agreed** (confirmed by me, 2026-12-06); they are not named |
 | Certificates / documents | none published | — | — |
 
-No other person's name, photo or work is published. Teammates of the WMS and hackathon projects are not named.
+No other person's name or work is published. Other people appear in two photos only with their agreement, and
+are not named. Teammates of the WMS and hackathon projects are not named.
+
+**Photo handling:** every photo was resized to at most 640–900 px and saved as WebP without any metadata
+(no GPS location, camera or date), so publishing the file reveals nothing beyond the picture itself.
+
+**Photos offered but not published:** a group photo with about twenty schoolchildren (minors, no consent from
+them or their parents); a passport-style portrait (looks like a document photo); and a packaging picture that
+looked AI-generated and showed another person — it would have been a false claim about my business, so I
+replaced it with a real photo of my packaging bags.
 
 ## 3. Classification of personal details
 
@@ -45,7 +61,7 @@ No other person's name, photo or work is published. Teammates of the WMS and hac
 | Email, GitHub, LinkedIn, Telegram username | Public | Chosen contact channels |
 | Personal academic-status and financial details shared during planning | **Omitted** (not repeated here) | Related to grades and finances |
 | Phone number, home address, ID / IIN, documents, grades | **Omitted** | Forbidden by the assignment and unnecessary |
-| Photos of myself | **Omitted** (v1) | Not needed; can be added later |
+| Photos of myself (8 photos, see §2) | Public (added in v1.1, 2026-12-06) | My choice; no documents, no other people without consent |
 | Private photos / sensitive content | **Omitted** | No authenticated area exists, so nothing private is stored on the server |
 
 ## 4. Privacy and ethical risk assessment

@@ -35,7 +35,7 @@ AGENTS.md               instructions for AI coding agents
 |---|---|
 | `npm test` | Static checks: same keys in all 3 languages, no untranslated values, links/assets exist, metadata, alt text, safe external links, no inline scripts, no phone numbers |
 | `npm run serve` | Local server on http://localhost:8080 |
-| `python tests/e2e.py` | Browser tests T-01…T-15 against the local server (needs `pip install playwright` and Google Chrome); saves screenshots to `docs/evidence/screenshots/` |
+| `python tests/e2e.py` | Browser tests T-01…T-15 and T-21 (photos) against the local server (needs `pip install playwright` and Google Chrome); saves screenshots to `docs/evidence/screenshots/` |
 | `python tests/e2e.py https://<subdomain>.freedev.app` | Same tests against the deployed site |
 
 No build step: what is in `public/` is exactly what is deployed.

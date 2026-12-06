@@ -92,7 +92,7 @@ h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 h3 { font-size: clamp(1.15rem, 1.7vw, 1.45rem); letter-spacing: -0.02em; line-height: 1.05; }
 
 /* Narrow cards: smaller headings so long Kazakh/Russian words ("БАҒДАРЛАМАЛЫҚ", "ОБРАЗОВАНИЕ") fit */
-.tile h2 { font-size: clamp(1.35rem, 2.05vw, 2rem); }
+.tile h2, .tile-like h2 { font-size: clamp(1.35rem, 2.05vw, 2rem); }
 
 p { margin: 0; }
 p + p { margin-top: .8em; }
@@ -270,6 +270,18 @@ main { padding-bottom: var(--gap); }
 .lead { font-size: clamp(1.1rem, 1.8vw, 1.35rem); line-height: 1.5; max-width: 38ch; }
 .muted { color: var(--muted); }
 .card--navy .muted { color: #c3cad6; }
+
+/* Photo cards: the image fills the card, clipped by its radius (no borders or shadows) */
+.card--photo { margin: 0; padding: 0; min-height: 240px; background: var(--paper); }
+.card--photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card--photo .photo--top { object-position: 50% 15%; }
+.card--photo .photo--face { object-position: 50% 62%; }
 
 /* Doodles: clipped at the card edge, purely decorative */
 .doodle {
@@ -460,6 +472,7 @@ main { padding-bottom: var(--gap); }
   .bento { grid-template-columns: minmax(0, 1fr); }
   .span-2, .span-3, .span-4 { grid-column: auto; }
   .card { min-height: 0; }
+  .card.card--photo { min-height: 340px; }  /* the image is absolutely positioned, so the card needs its own height */
   .lang-switch a { padding: 7px 9px; }
   .doodle--br { width: 130px; right: -24px; bottom: -34px; }
   .card:has(> .doodle--br) { padding-bottom: 110px; }  /* keep text clear of the drawing */

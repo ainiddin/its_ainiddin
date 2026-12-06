@@ -24,7 +24,7 @@ measured. The answers to those prompts were more precise and easier to check.
 ## What I verified
 
 I did not accept results only because the agent said they worked. Every acceptance criterion maps to a test
-(`docs/testing.md`). On the live site, 19 browser tests pass in Chrome; Edge and Firefox were checked on 18
+(`docs/testing.md`). On the live site, 21 browser tests pass in Chrome; Edge and Firefox were checked on 18
 page–language combinations at desktop and phone width; Lighthouse mobile gives Performance 98 and
 Accessibility 100; HTTPS redirect and security headers were read from real responses. `npm test` runs 170
 static checks, including key parity between the three languages. The refactoring was compared against the old

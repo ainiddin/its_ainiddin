@@ -25,7 +25,7 @@ switcher on every page; contact form that opens the visitor's own email client; 
 responsive layout; light animations; automated consistency checks.
 
 **Exclusions (out of scope):** authentication and private areas; any backend database; blog / CMS;
-analytics, cookies or tracking; photos or names of other people; grades, phone number, home address,
+analytics, cookies or tracking; names of other people, or their photos without consent; grades, phone number, home address,
 documents or ID numbers; source code or details of confidential hackathon projects.
 
 ## 4. Constraints

@@ -18,7 +18,7 @@ Automated suites:
   removing `rel` and breaking an image path produced exactly 4 failures.
 - `python tests/e2e.py` → **19 browser tests, 19 passed** (log: `evidence/e2e-local-2026-12-03.txt`).
 - `python tests/e2e.py https://ainiddin.freedev.app` → **19 browser tests, 19 passed** on the deployed site
-  (log: `evidence/e2e-live-2026-12-05.txt`). Also checked on the live site: `http://` redirects to `https://`;
+  (log: `evidence/e2e-live-2026-12-05.txt`); after the photos (v1.1) **21/21** (log: `evidence/e2e-live-2026-12-06.txt`). Also checked on the live site: `http://` redirects to `https://`;
   CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy headers are sent;
   project files such as `README.md` return 403.
 
@@ -46,6 +46,7 @@ Automated suites:
 | T-18 | Security headers | Read response headers in Chrome (InfinityFree blocks `curl`) | CSP, nosniff, Referrer-Policy, X-Frame-Options | Pass (live, 2026-12-05) | + HSTS, Permissions-Policy |
 | T-19 | Deployed assets | Run `tests/e2e.py https://…` | All tests pass on the host | Pass, 19/19 | `evidence/e2e-live-2026-12-05.txt` |
 | T-20 | Lighthouse | Mobile audit of Home | Performance ≥ 90, Accessibility ≥ 95 | Pass: Perf 98, A11y 100, Best practices 100, SEO 91 | Lighthouse 12.6.0, `evidence/lighthouse/` |
+| T-21 | Photos | `tests/e2e.py`: open Home, Education, Projects, Life in Kazakh at 1280 and 360 px | All 8 photos load, have translated `alt`, card ≥ 200 px high | Pass (local + live, 2026-12-06) | Added after D-16; fails on the D-16 bug (mutation check) |
 
 ## 3. Requirements traceability
 
@@ -60,7 +61,7 @@ Automated suites:
 | AC-07 | FR-12, NFR-01 | T-13, T-14 | Pass → Pass |
 | AC-08 | FR-09, FR-10 | T-07, T-08 | Pass → Pass |
 | AC-09 | FR-09, NFR-04 | T-09 (+ manual on a phone after deploy) | Pass → Pass |
-| AC-10 | NFR-03 | T-11, `check.mjs` (alt, skip link, one h1) | Pass → Pass |
+| AC-10 | NFR-03 | T-11, T-21, `check.mjs` (alt translated, skip link, one h1) | Pass → Pass |
 | AC-11 | FR-13 | T-10 | Pass → Pass |
 | AC-12 | FR-11, NFR-04 | `check.mjs` (phone, grades), footer link on every page | Pass → Pass |
 | — | NFR-05 | T-17, T-18, `check.mjs` (no inline script, no innerHTML) | Pass (live) |
@@ -87,6 +88,8 @@ Automated suites:
 | D-13 | Agentic review #4 | JS/CSS cached 7 days → a new release could run with stale JS | HTML/CSS/JS/JSON revalidated on every visit | `e141083` |
 | D-14 | Agentic review #6 | Footer “Source code” linked to the profile, not the repository | Link to `github.com/ainiddin/its_ainiddin` on 7 pages | `e141083` |
 | D-15 | Refactoring / review #7 | `boot.js` accepted any `?lang=` → short English flash | Only kk/ru/en accepted, same order as `i18n.js` | `e141083` |
+| D-16 | Screenshot review (390 px, photos v1.1) | On phones every photo card collapsed to 0 px: the later mobile rule `.card { min-height: 0 }` overrode `.card--photo` | `.card.card--photo` (higher specificity) after it; new test T-21 | see git log |
+| D-17 | Screenshot review (photos v1.1) | Home “Quick facts” heading broke mid-word in Kazakh (“ҚЫСҚАШ/А”) in a one-column card | Same heading size as the section tiles (D-01 rule) | see git log |
 
 ### Lighthouse notes (T-20)
 

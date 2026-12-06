@@ -1,0 +1,23 @@
+PASS  T-01  menu links open every main page and mark the current one
+PASS  T-02  ҚАЗ switches text, title, meta, lang and URL
+PASS  T-03  Russian is kept after navigation and on a fresh visit
+PASS  T-04  all 6 pages load in kk, ru and en
+PASS  T-05  Kazakh letters ә ғ қ ң ө ұ ү һ і use the Inter font
+PASS  T-06  WMS link opens in new tab with rel=noopener noreferrer
+PASS  T-07  invalid form shows Russian errors and focuses the first invalid field
+PASS  T-08  visible errors are re-translated when the language changes
+PASS  T-09  valid form shows success status and makes no HTTP request
+PASS  T-10  unknown URL returns 404 (on Apache this serves 404.html)
+PASS  T-10b  404 page is translated and links home
+PASS  T-11  first Tab focuses the visible skip link
+PASS  T-12  no console errors on desktop
+PASS  T-13 (360px)  no horizontal scroll at 360px in any language
+PASS  T-14  mobile menu opens, sets aria-expanded and closes with Escape
+PASS  T-13 (320px)  no horizontal scroll at 320px in any language
+PASS  T-13 (768px)  no horizontal scroll at 768px in any language
+PASS  T-21 (1280px)  all 8 photos load, have translated alt text and are at least 200 px high
+PASS  T-21 (360px)  all 8 photos load, have translated alt text and are at least 200 px high
+PASS  T-15  without JavaScript the page shows English content and a visible menu
+PASS  T-15b  without JavaScript the form cannot leak data into the URL (submit disabled)
+
+21 passed, 0 failed

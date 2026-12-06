@@ -194,6 +194,25 @@ with sync_playwright() as p:
                    hidden_before and visible_after and expanded == "true" and closed)
         ctx.close()
 
+    # ---------- Photos ----------
+    # Photo cards have no text, so on phones they must keep their own height (D-16).
+    for width in (1280, 360):
+        ctx = browser.new_context(viewport={"width": width, "height": 800}, **CSP)
+        page = ctx.new_page()
+        bad = []
+        for name in ["index", "education", "projects", "life"]:
+            page.goto(f"{BASE}/{name}.html?lang=kk")
+            settle(page)
+            for fig in page.query_selector_all("figure.card--photo"):
+                fig.scroll_into_view_if_needed()
+                img = fig.query_selector("img")
+                page.wait_for_function("img => img.complete", arg=img)
+                loaded = img.evaluate("img => img.naturalWidth > 0")
+                if not loaded or fig.bounding_box()["height"] < 200 or not img.get_attribute("alt"):
+                    bad.append(f"{name}:{img.get_attribute('src').rsplit('/', 1)[-1]}")
+        record(f"T-21 ({width}px)", f"all 8 photos load, have translated alt text and are at least 200 px high", not bad, ", ".join(bad))
+        ctx.close()
+
     # ---------- No JavaScript ----------
     # InfinityFree answers the first request with a JS check that sets a __test cookie;
     # get that cookie in a JS-enabled browser and hand it to the no-JS one.
